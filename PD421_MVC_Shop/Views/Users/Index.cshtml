@@ -1,0 +1,37 @@
+﻿@model List<UserRolesViewModel>
+
+@{
+    ViewData["Title"] = "Користувачі";
+}
+
+
+<h2>Користувачі</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Ролі</th>
+            <th>Змінити роль</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@string.Join(", ", user.Roles)</td>
+                <td>
+                    <form asp-action="ChangeRole" method="post" class="d-flex align-items-center">
+                        <input type="hidden" name="userId" value="@user.UserId" />
+                        <select name="role" class="form-select me-2" style="width: auto;">
+                            <option value="admin" selected="@(user.Roles.Contains("admin") ? "selected" : "")">admin</option>
+                            <option value="user" selected="@(user.Roles.Contains("user") ? "selected" : "")">user</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Змінити</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
